@@ -1,6 +1,6 @@
 import unittest
 
-from qstring import build_query, empty_keys, filled_keys, first_value, has_key, key_count, key_names, last_value, parse_query, repeated_keys, unique_keys, value_count, without_key, unique_count, repeat_count
+from qstring import build_query, empty_keys, filled_keys, first_value, has_key, key_count, key_names, last_value, parse_query, repeated_keys, unique_keys, value_count, without_key, unique_count, repeat_count, all_unique
 
 
 class QstringTest(unittest.TestCase):
@@ -29,6 +29,9 @@ class QstringTest(unittest.TestCase):
         self.assertEqual(unique_count(got), 1)
 
         self.assertEqual(repeat_count(got), 1)
+
+        self.assertTrue(all_unique({"q": ["1"]}))
+        self.assertFalse(all_unique({"tag": ["a", "b"]}))
 
 if __name__ == "__main__":
     unittest.main()
