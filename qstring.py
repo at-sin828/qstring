@@ -74,3 +74,6 @@ def unique_count(data: dict[str, list[str]]) -> int:
 
 def repeat_count(data: dict[str, list[str]]) -> int:
     return len(repeated_keys(data))
+
+def all_unique(data: dict[str, list[str]]) -> bool:
+    return bool(data) and repeat_count(data) == 0
